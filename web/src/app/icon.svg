@@ -1,0 +1,23 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="advisor-favicon-clip">
+      <path d="M24.8 7H39.2C40.5 7 41.8 7.5 42.7 8.5L50.5 16.3C51.5 17.2 52 18.5 52 19.8V54.5C52 56.4 50.4 58 48.5 58H15.5C13.6 58 12 56.4 12 54.5V19.8C12 18.5 12.5 17.2 13.5 16.3L21.3 8.5C22.2 7.5 23.5 7 24.8 7Z" />
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="2" />
+  <g transform="translate(32 32) scale(0.86) translate(-32 -32)">
+    <path d="M36 22C39.5 14.5 46 8 55 8.5" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="55" cy="8.5" r="2.5" fill="#F59E0B" />
+    <g transform="translate(29 36) rotate(28) scale(0.84) translate(-32 -32.5)">
+      <g clip-path="url(#advisor-favicon-clip)">
+        <rect x="12" y="7" width="20" height="51" fill="#1E3A8A" />
+        <rect x="32" y="7" width="20" height="51" fill="#2563EB" />
+        <path d="M12 19.5L32 7L52 19.5L32 14.5L12 19.5Z" fill="#60A5FA" fill-opacity="0.28" />
+      </g>
+      <circle cx="32" cy="31.5" r="7.7" fill="#F59E0B" />
+      <circle cx="32" cy="15.5" r="2.6" fill="#FFFFFF" />
+      <circle cx="32" cy="31.5" r="4.9" fill="#FFFFFF" />
+      <path d="M22.5 58.5V49.5C22.5 44.25 26.75 40 32 40C37.25 40 41.5 44.25 41.5 49.5V58.5H22.5Z" fill="#FFFFFF" />
+    </g>
+  </g>
+</svg>

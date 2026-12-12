@@ -38,36 +38,36 @@ def assign_persona_metadata(profiles: list[dict]) -> dict[int, dict]:
     if len(ranked_by_spend) >= 1:
         vip_id = ranked_by_spend[0]["cluster"]
         metadata[vip_id] = {
-            "name": "VIP Power Buyers",
-            "description": "High-engagement repeat buyers with the largest average spend and multi-item baskets.",
-            "recommended_action": "Loyalty rewards, early access drops, and high-margin accessory cross-sell bundles.",
+            "name": "Top Spenders",
+            "description": "Repeat buyers who spend the most and regularly buy multiple items.",
+            "recommended_action": "Reward them with loyalty perks or early access to new products, and suggest matching accessories.",
         }
 
     # Second-highest spend cluster maps to focused buyers who convert with fewer views
     if len(ranked_by_spend) >= 2:
         buyer_id = ranked_by_spend[1]["cluster"]
         metadata[buyer_id] = {
-            "name": "Decisive Buyers",
-            "description": "Focused shoppers who convert quickly with few product views per purchase.",
-            "recommended_action": "Post-purchase complementary product ads and streamlined one-click reorder promos.",
+            "name": "Quick Buyers",
+            "description": "Shoppers who know what they want and buy quickly after viewing only a few items.",
+            "recommended_action": "Show matching add-ons right after checkout and send simple reorder reminders.",
         }
 
     # Separate the remaining non-buyer segments by average browsed item price
     remaining = sorted(ranked_by_spend[2:], key=lambda p: p["avg_item_price"], reverse=True)
     if len(remaining) >= 1:
         metadata[remaining[0]["cluster"]] = {
-            "name": "High-Ticket Window Shoppers",
-            "description": "Non-converting browsers researching premium electronics with high average item prices.",
-            "recommended_action": "Dynamic retargeting with financing options, price-drop alerts, and social proof.",
+            "name": "Premium Browsers",
+            "description": "Shoppers looking at expensive items who haven't bought anything yet.",
+            "recommended_action": "Follow up on the items they viewed with price-drop alerts or installment payment options.",
         }
 
     # Assign any remaining low-price browser clusters
     for idx, profile in enumerate(remaining[1:]):
         suffix = "" if idx == 0 else f" ({idx + 1})"
         metadata[profile["cluster"]] = {
-            "name": f"Budget Browsers{suffix}",
-            "description": "Casual low-spend visitors browsing lower-priced items with minimal cart activity.",
-            "recommended_action": "Low-CPC awareness ads, starter bundle discounts, and free-shipping thresholds.",
+            "name": f"Casual Browsers{suffix}",
+            "description": "Casual shoppers who look at lower-priced items and rarely add anything to their cart.",
+            "recommended_action": "Run low-cost ads highlighting starter deals or free shipping to encourage a first order.",
         }
 
     return metadata
@@ -153,6 +153,14 @@ def export_clusters(
             }
         )
 
+    persona_order = {
+        "Casual Browsers": 0,
+        "Premium Browsers": 1,
+        "Quick Buyers": 2,
+        "Top Spenders": 3,
+    }
+    personas.sort(key=lambda p: (persona_order.get(p["name"], 99), p["cluster"]))
+
     # Sample evenly across clusters so smaller segments like VIP buyers still stand out on the scatter plot
     rng = np.random.default_rng(config.RANDOM_STATE)
     n_clusters = merged["cluster"].nunique()
@@ -230,31 +238,156 @@ def export_associations(association_metrics: dict) -> None:
     _write_json(config.WEB_ASSOCIATIONS_FILE, payload)
 
 
-def _format_audience_records(df: pd.DataFrame, persona_meta: dict[int, dict]) -> list[dict]:
-    """Convert a slice of scored customers into plain dicts with string user IDs for the web table."""
-    return [
-        {
-            "user_id": str(row["user_id"]),
-            "cluster": int(row["cluster"]),
-            "persona": persona_meta[int(row["cluster"])]["name"],
-            "preferred_category": row["preferred_category"],
-            "category_label": _format_category_label(row["preferred_category"]),
-            "total_views": int(row["total_views"]),
-            "total_sessions": int(row["total_sessions"]),
-            "avg_item_price": round(float(row["avg_item_price"]), 2),
-            "total_spend": round(float(row["total_spend"]), 2),
-            "propensity_score": round(float(row["propensity_score"]), 4),
-            "propensity_tier": row["propensity_tier"],
-        }
-        for _, row in df.iterrows()
-    ]
+def build_cross_sell_lookup(association_metrics: dict) -> dict[str, dict]:
+    """Map each product category to its highest-lift complementary cross-sell category."""
+    lookup: dict[str, dict] = {}
+
+    # Prefer direct 1-to-1 pairwise edges first (already sorted by lift descending)
+    for edge in association_metrics.get("pairwise_graph_edges", []):
+        src = edge["source"]
+        if src not in lookup:
+            lookup[src] = {
+                "category": edge["target"],
+                "label": _format_category_label(edge["target"]),
+                "lift": float(edge["lift"]),
+            }
+
+    # Fall back to multi-item rules for any category without a 1-to-1 edge
+    for rule in association_metrics.get("top_rules", []):
+        for ant in rule.get("antecedents", []):
+            if ant in lookup:
+                continue
+            for con in rule.get("consequents", []):
+                if con != ant:
+                    lookup[ant] = {
+                        "category": con,
+                        "label": _format_category_label(con),
+                        "lift": float(rule["lift"]),
+                    }
+                    break
+
+    return lookup
 
 
-def _summarize_audience(df: pd.DataFrame, persona_meta: dict[int, dict], title: str, goal: str) -> dict:
-    """Compute summary stats for a campaign segment and attach the top sample customers."""
-    # Find the most common known category in this audience
+def _resolve_ad_recommendation(
+    preferred_category: str,
+    cross_sell_lookup: dict[str, dict],
+    fallback_category: str,
+) -> tuple[str, str, float | None, str]:
+    """Pick the best ad item for a customer: mined cross-sell rule first, then preferred retargeting."""
+    match = cross_sell_lookup.get(preferred_category)
+    if match:
+        return match["category"], match["label"], match["lift"], "cross_sell"
+
+    if preferred_category != "unknown":
+        return (
+            preferred_category,
+            _format_category_label(preferred_category),
+            None,
+            "retarget_preferred",
+        )
+
+    return (
+        fallback_category,
+        _format_category_label(fallback_category),
+        None,
+        "top_category",
+    )
+
+
+def _format_audience_records(
+    df: pd.DataFrame,
+    persona_meta: dict[int, dict],
+    cross_sell_lookup: dict[str, dict],
+    fallback_category: str,
+) -> list[dict]:
+    """Convert a slice of scored customers into plain dicts with string user IDs and ad recommendations."""
+    records = []
+    for _, row in df.iterrows():
+        pref_cat = row["preferred_category"]
+        rec_cat, rec_label, rec_lift, rec_type = _resolve_ad_recommendation(
+            pref_cat,
+            cross_sell_lookup,
+            fallback_category,
+        )
+        records.append(
+            {
+                "user_id": str(row["user_id"]),
+                "cluster": int(row["cluster"]),
+                "persona": persona_meta[int(row["cluster"])]["name"],
+                "preferred_category": pref_cat,
+                "category_label": _format_category_label(pref_cat),
+                "recommended_category": rec_cat,
+                "recommended_label": rec_label,
+                "recommended_lift": rec_lift,
+                "recommendation_type": rec_type,
+                "total_views": int(row["total_views"]),
+                "total_sessions": int(row["total_sessions"]),
+                "avg_item_price": round(float(row["avg_item_price"]), 2),
+                "total_spend": round(float(row["total_spend"]), 2),
+                "propensity_score": round(float(row["propensity_score"]), 4),
+                "propensity_tier": row["propensity_tier"],
+            }
+        )
+    return records
+
+
+def _sample_across_propensity(df: pd.DataFrame, limit: int) -> pd.DataFrame:
+    """Draw a deterministic sample spanning the audience's propensity range so the UI slider stays responsive."""
+    if len(df) <= limit:
+        return df
+
+    # Bucket rows into 5% propensity bands and take evenly from each band
+    bins = np.floor(df["propensity_score"].to_numpy() * 20).astype(int)
+    work = df.copy()
+    work["_band"] = bins
+
+    rng = np.random.default_rng(config.RANDOM_STATE)
+    n_bands = work["_band"].nunique()
+    per_band = max(1, limit // n_bands)
+
+    parts = []
+    used_idx = set()
+    for _, group in work.groupby("_band", sort=False):
+        take = min(len(group), per_band)
+        picked = rng.choice(group.index.to_numpy(), size=take, replace=False)
+        parts.append(work.loc[picked])
+        used_idx.update(picked.tolist())
+
+    sampled = pd.concat(parts, ignore_index=False)
+
+    # Fill any remaining slots with the highest-scoring unsampled customers
+    remaining_slots = limit - len(sampled)
+    if remaining_slots > 0:
+        leftover = work.loc[~work.index.isin(used_idx)].head(remaining_slots)
+        sampled = pd.concat([sampled, leftover], ignore_index=False)
+
+    return sampled.drop(columns=["_band"]).sort_values(
+        by=["propensity_score", "total_views"],
+        ascending=[False, False],
+    )
+
+
+def _summarize_audience(
+    df: pd.DataFrame,
+    persona_meta: dict[int, dict],
+    cross_sell_lookup: dict[str, dict],
+    fallback_category: str,
+    title: str,
+    goal: str,
+) -> dict:
+    """Compute summary stats, threshold counts, and a representative sample for a campaign segment."""
     known_cats = df[df["preferred_category"] != "unknown"]["preferred_category"]
-    top_cat = known_cats.mode().iloc[0] if not known_cats.empty else "unknown"
+    top_cat = known_cats.mode().iloc[0] if not known_cats.empty else fallback_category
+
+    # Precompute exact full-audience counts at every 5% probability cutoff for the UI slider
+    scores = df["propensity_score"].to_numpy()
+    threshold_counts = {
+        f"{th / 100:.2f}": int((scores >= th / 100).sum())
+        for th in range(45, 100, 5)
+    }
+
+    sample_df = _sample_across_propensity(df, config.EXPORT_AUDIENCE_LIMIT)
 
     return {
         "title": title,
@@ -265,9 +398,12 @@ def _summarize_audience(df: pd.DataFrame, persona_meta: dict[int, dict], title: 
         "avg_item_price": round(float(df["avg_item_price"].mean()), 2) if len(df) else 0.0,
         "top_category": top_cat,
         "top_category_label": _format_category_label(top_cat),
+        "threshold_counts": threshold_counts,
         "sample_customers": _format_audience_records(
-            df.head(config.EXPORT_AUDIENCE_LIMIT),
+            sample_df,
             persona_meta,
+            cross_sell_lookup,
+            fallback_category,
         ),
     }
 
@@ -277,9 +413,15 @@ def export_campaigns(
     assignments_df: pd.DataFrame,
     predictions_df: pd.DataFrame,
     classification_metrics: dict,
+    association_metrics: dict,
     persona_meta: dict[int, dict],
 ) -> None:
     """Build campaigns.json with Random Forest metrics and three campaign audience lists."""
+    # Map categories to their strongest cross-sell recommendation from Stage 4
+    cross_sell_lookup = build_cross_sell_lookup(association_metrics)
+    known_global = customer_df[customer_df["preferred_category"] != "unknown"]["preferred_category"]
+    fallback_category = known_global.mode().iloc[0] if not known_global.empty else "unknown"
+
     # Join propensity scores, cluster assignments, and customer stats onto one table
     scored = (
         predictions_df.merge(
@@ -308,20 +450,20 @@ def export_campaigns(
         (scored["actual_target"] == 0) & (scored["propensity_tier"] == "High")
     ].sort_values(by=["propensity_score", "total_views"], ascending=[False, False])
 
-    # Segment 2: VIP Power Buyers ranked by total historical spend
+    # Segment 2: Top Spenders ranked by total historical spend
     vip_cluster_ids = [
-        cid for cid, meta in persona_meta.items() if meta["name"] == "VIP Power Buyers"
+        cid for cid, meta in persona_meta.items() if meta["name"] == "Top Spenders"
     ]
     vip_df = scored[scored["cluster"].isin(vip_cluster_ids)].sort_values(
         by=["total_spend", "propensity_score"],
         ascending=[False, False],
     )
 
-    # Segment 3: High-Ticket Window Shoppers who have not converted yet but show Medium or High intent
+    # Segment 3: Premium Browsers who have not converted yet but show Medium or High intent
     high_ticket_ids = [
         cid
         for cid, meta in persona_meta.items()
-        if meta["name"] == "High-Ticket Window Shoppers"
+        if meta["name"] == "Premium Browsers"
     ]
     high_ticket_df = scored[
         (scored["cluster"].isin(high_ticket_ids))
@@ -350,19 +492,25 @@ def export_campaigns(
             "high_intent_retargeting": _summarize_audience(
                 retargeting_df,
                 persona_meta,
+                cross_sell_lookup,
+                fallback_category,
                 title="High-Intent Retargeting",
-                goal="Convert view-only shoppers with >=70% predicted cart/purchase intent.",
+                goal="Convert view-only shoppers with ≥70% predicted cart/purchase intent.",
             ),
             "vip_loyalty": _summarize_audience(
                 vip_df,
                 persona_meta,
-                title="VIP Cross-Sell & Loyalty",
+                cross_sell_lookup,
+                fallback_category,
+                title="Top Spenders Loyalty",
                 goal="Retain top-spending buyers with bundled accessory recommendations.",
             ),
             "high_ticket_window_shoppers": _summarize_audience(
                 high_ticket_df,
                 persona_meta,
-                title="High-Ticket Window Shoppers",
+                cross_sell_lookup,
+                fallback_category,
+                title="Premium Browsers",
                 goal="Nudge premium product researchers with price-drop alerts or financing offers.",
             ),
         },
@@ -399,6 +547,7 @@ def run_export() -> None:
         assignments_df,
         predictions_df,
         classification_metrics,
+        association_metrics,
         persona_meta,
     )
     print(f"[Export] All web JSON artifacts ready in {config.WEB_DATA_DIR}")

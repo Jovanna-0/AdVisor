@@ -1,0 +1,1030 @@
+{
+  "benchmark": {
+    "sessions_analyzed": 7358,
+    "unique_categories": 102,
+    "min_support": 0.02,
+    "frequent_itemsets_count": 61,
+    "apriori_runtime_ms": 4.99,
+    "fpgrowth_runtime_ms": 21.17,
+    "algorithms_match": true
+  },
+  "thresholds": {
+    "min_support": 0.02,
+    "min_confidence": 0.25,
+    "min_lift": 1.2
+  },
+  "total_rules": 154,
+  "graph": {
+    "nodes": [
+      {
+        "id": "computers.components.motherboard",
+        "label": "Motherboard",
+        "group": "computers",
+        "degree": 7
+      },
+      {
+        "id": "computers.components.cpu",
+        "label": "Cpu",
+        "group": "computers",
+        "degree": 7
+      },
+      {
+        "id": "computers.components.videocards",
+        "label": "Videocards",
+        "group": "computers",
+        "degree": 7
+      },
+      {
+        "id": "computers.components.cooler",
+        "label": "Cooler",
+        "group": "computers",
+        "degree": 6
+      },
+      {
+        "id": "computers.components.power_supply",
+        "label": "Power Supply",
+        "group": "computers",
+        "degree": 6
+      },
+      {
+        "id": "computers.components.hdd",
+        "label": "Hdd",
+        "group": "computers",
+        "degree": 5
+      },
+      {
+        "id": "stationery.cartrige",
+        "label": "Cartrige",
+        "group": "stationery",
+        "degree": 2
+      },
+      {
+        "id": "computers.peripherals.printer",
+        "label": "Printer",
+        "group": "computers",
+        "degree": 2
+      }
+    ],
+    "edges": [
+      {
+        "source": "stationery.cartrige",
+        "target": "computers.peripherals.printer",
+        "support": 0.078,
+        "confidence": 0.6273,
+        "lift": 4.7882
+      },
+      {
+        "source": "computers.peripherals.printer",
+        "target": "stationery.cartrige",
+        "support": 0.078,
+        "confidence": 0.5954,
+        "lift": 4.7882
+      },
+      {
+        "source": "computers.components.cooler",
+        "target": "computers.components.power_supply",
+        "support": 0.0355,
+        "confidence": 0.3681,
+        "lift": 2.9442
+      },
+      {
+        "source": "computers.components.power_supply",
+        "target": "computers.components.cooler",
+        "support": 0.0355,
+        "confidence": 0.2837,
+        "lift": 2.9442
+      },
+      {
+        "source": "computers.components.cooler",
+        "target": "computers.components.hdd",
+        "support": 0.0256,
+        "confidence": 0.2652,
+        "lift": 2.3062
+      },
+      {
+        "source": "computers.components.hdd",
+        "target": "computers.components.power_supply",
+        "support": 0.03,
+        "confidence": 0.2612,
+        "lift": 2.0893
+      },
+      {
+        "source": "computers.components.motherboard",
+        "target": "computers.components.cpu",
+        "support": 0.1873,
+        "confidence": 0.6644,
+        "lift": 1.9224
+      },
+      {
+        "source": "computers.components.cpu",
+        "target": "computers.components.motherboard",
+        "support": 0.1873,
+        "confidence": 0.5419,
+        "lift": 1.9224
+      },
+      {
+        "source": "computers.components.power_supply",
+        "target": "computers.components.motherboard",
+        "support": 0.0675,
+        "confidence": 0.5402,
+        "lift": 1.9165
+      },
+      {
+        "source": "computers.components.power_supply",
+        "target": "computers.components.videocards",
+        "support": 0.0851,
+        "confidence": 0.6804,
+        "lift": 1.8695
+      },
+      {
+        "source": "computers.components.cooler",
+        "target": "computers.components.motherboard",
+        "support": 0.0495,
+        "confidence": 0.5134,
+        "lift": 1.8214
+      },
+      {
+        "source": "computers.components.cooler",
+        "target": "computers.components.cpu",
+        "support": 0.058,
+        "confidence": 0.6023,
+        "lift": 1.7426
+      },
+      {
+        "source": "computers.components.videocards",
+        "target": "computers.components.cpu",
+        "support": 0.1882,
+        "confidence": 0.5172,
+        "lift": 1.4964
+      },
+      {
+        "source": "computers.components.cpu",
+        "target": "computers.components.videocards",
+        "support": 0.1882,
+        "confidence": 0.5446,
+        "lift": 1.4964
+      },
+      {
+        "source": "computers.components.power_supply",
+        "target": "computers.components.cpu",
+        "support": 0.0628,
+        "confidence": 0.5022,
+        "lift": 1.453
+      },
+      {
+        "source": "computers.components.hdd",
+        "target": "computers.components.motherboard",
+        "support": 0.0446,
+        "confidence": 0.3877,
+        "lift": 1.3755
+      },
+      {
+        "source": "computers.components.cooler",
+        "target": "computers.components.videocards",
+        "support": 0.0476,
+        "confidence": 0.4937,
+        "lift": 1.3563
+      },
+      {
+        "source": "computers.components.hdd",
+        "target": "computers.components.videocards",
+        "support": 0.0556,
+        "confidence": 0.4835,
+        "lift": 1.3283
+      },
+      {
+        "source": "computers.components.motherboard",
+        "target": "computers.components.videocards",
+        "support": 0.1335,
+        "confidence": 0.4735,
+        "lift": 1.3009
+      },
+      {
+        "source": "computers.components.videocards",
+        "target": "computers.components.motherboard",
+        "support": 0.1335,
+        "confidence": 0.3667,
+        "lift": 1.3009
+      },
+      {
+        "source": "computers.components.hdd",
+        "target": "computers.components.cpu",
+        "support": 0.0508,
+        "confidence": 0.4421,
+        "lift": 1.2791
+      }
+    ]
+  },
+  "top_rules": [
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.7225,
+      "lift": 11.5066,
+      "leverage": 0.0187
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 3,
+      "support": 0.0205,
+      "confidence": 0.3268,
+      "lift": 11.5066,
+      "leverage": 0.0187
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.624,
+      "lift": 9.2377,
+      "leverage": 0.0183
+    },
+    {
+      "antecedents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.cpu",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 3,
+      "support": 0.0205,
+      "confidence": 0.3038,
+      "lift": 9.2377,
+      "leverage": 0.0183
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 3,
+      "support": 0.0205,
+      "confidence": 0.4314,
+      "lift": 8.8672,
+      "leverage": 0.0182
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.4218,
+      "lift": 8.8672,
+      "leverage": 0.0182
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.motherboard"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 3,
+      "support": 0.0205,
+      "confidence": 0.4148,
+      "lift": 8.8474,
+      "leverage": 0.0182
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.motherboard"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.4377,
+      "lift": 8.8474,
+      "leverage": 0.0182
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.motherboard"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0242,
+      "confidence": 0.489,
+      "lift": 7.7882,
+      "leverage": 0.0211
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.motherboard"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0242,
+      "confidence": 0.3853,
+      "lift": 7.7882,
+      "leverage": 0.0211
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0231,
+      "confidence": 0.4857,
+      "lift": 7.7357,
+      "leverage": 0.0201
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0231,
+      "confidence": 0.368,
+      "lift": 7.7357,
+      "leverage": 0.0201
+    },
+    {
+      "antecedents": [
+        "computers.components.hdd",
+        "computers.components.motherboard"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0216,
+      "confidence": 0.4848,
+      "lift": 7.7204,
+      "leverage": 0.0188
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.hdd",
+        "computers.components.motherboard"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0216,
+      "confidence": 0.3442,
+      "lift": 7.7204,
+      "leverage": 0.0188
+    },
+    {
+      "antecedents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.cpu"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.4428,
+      "lift": 7.6305,
+      "leverage": 0.0178
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu"
+      ],
+      "consequents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 3,
+      "support": 0.0205,
+      "confidence": 0.3536,
+      "lift": 7.6305,
+      "leverage": 0.0178
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.2612,
+      "lift": 7.3649,
+      "leverage": 0.0177
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 3,
+      "support": 0.0205,
+      "confidence": 0.5785,
+      "lift": 7.3649,
+      "leverage": 0.0177
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu",
+        "computers.components.motherboard"
+      ],
+      "consequents": [
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.5677,
+      "lift": 6.6724,
+      "leverage": 0.0174
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0212,
+      "confidence": 0.4457,
+      "lift": 6.5987,
+      "leverage": 0.018
+    },
+    {
+      "antecedents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0212,
+      "confidence": 0.3139,
+      "lift": 6.5987,
+      "leverage": 0.018
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.hdd"
+      ],
+      "consequents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0216,
+      "confidence": 0.4251,
+      "lift": 6.294,
+      "leverage": 0.0182
+    },
+    {
+      "antecedents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.hdd"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0216,
+      "confidence": 0.3199,
+      "lift": 6.294,
+      "leverage": 0.0182
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu",
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 4,
+      "consequent_len": 1,
+      "support": 0.0205,
+      "confidence": 0.7865,
+      "lift": 6.29,
+      "leverage": 0.0173
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu"
+      ],
+      "consequents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0242,
+      "confidence": 0.4169,
+      "lift": 6.1716,
+      "leverage": 0.0203
+    },
+    {
+      "antecedents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.cpu"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0242,
+      "confidence": 0.3581,
+      "lift": 6.1716,
+      "leverage": 0.0203
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 1,
+      "support": 0.0212,
+      "confidence": 0.7464,
+      "lift": 5.9697,
+      "leverage": 0.0176
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 1,
+      "support": 0.0231,
+      "confidence": 0.7025,
+      "lift": 5.6183,
+      "leverage": 0.019
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.motherboard",
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cooler"
+      ],
+      "antecedent_len": 4,
+      "consequent_len": 1,
+      "support": 0.0205,
+      "confidence": 0.5393,
+      "lift": 5.5967,
+      "leverage": 0.0169
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.7402,
+      "lift": 5.5462,
+      "leverage": 0.0168
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu",
+        "computers.components.motherboard"
+      ],
+      "consequents": [
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 1,
+      "support": 0.0242,
+      "confidence": 0.6692,
+      "lift": 5.3519,
+      "leverage": 0.0197
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 1,
+      "support": 0.0242,
+      "confidence": 0.4972,
+      "lift": 5.16,
+      "leverage": 0.0195
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 1,
+      "consequent_len": 3,
+      "support": 0.0242,
+      "confidence": 0.2511,
+      "lift": 5.16,
+      "leverage": 0.0195
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cooler"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 1,
+      "support": 0.0231,
+      "confidence": 0.4928,
+      "lift": 5.1138,
+      "leverage": 0.0186
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.motherboard"
+      ],
+      "consequents": [
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0212,
+      "confidence": 0.4286,
+      "lift": 5.0374,
+      "leverage": 0.017
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.hdd",
+        "computers.components.motherboard"
+      ],
+      "consequents": [
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 1,
+      "support": 0.0216,
+      "confidence": 0.6235,
+      "lift": 4.9869,
+      "leverage": 0.0173
+    },
+    {
+      "antecedents": [
+        "stationery.cartrige"
+      ],
+      "consequents": [
+        "computers.peripherals.printer"
+      ],
+      "antecedent_len": 1,
+      "consequent_len": 1,
+      "support": 0.078,
+      "confidence": 0.6273,
+      "lift": 4.7882,
+      "leverage": 0.0617
+    },
+    {
+      "antecedents": [
+        "computers.peripherals.printer"
+      ],
+      "consequents": [
+        "stationery.cartrige"
+      ],
+      "antecedent_len": 1,
+      "consequent_len": 1,
+      "support": 0.078,
+      "confidence": 0.5954,
+      "lift": 4.7882,
+      "leverage": 0.0617
+    },
+    {
+      "antecedents": [
+        "computers.components.motherboard",
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cooler"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 1,
+      "support": 0.0212,
+      "confidence": 0.4575,
+      "lift": 4.7477,
+      "leverage": 0.0167
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.cpu"
+      ],
+      "consequents": [
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0231,
+      "confidence": 0.3981,
+      "lift": 4.6796,
+      "leverage": 0.0182
+    },
+    {
+      "antecedents": [
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cooler",
+        "computers.components.cpu"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0231,
+      "confidence": 0.2716,
+      "lift": 4.6796,
+      "leverage": 0.0182
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cooler"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 1,
+      "support": 0.0277,
+      "confidence": 0.4416,
+      "lift": 4.5825,
+      "leverage": 0.0217
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 1,
+      "consequent_len": 2,
+      "support": 0.0277,
+      "confidence": 0.2877,
+      "lift": 4.5825,
+      "leverage": 0.0217
+    },
+    {
+      "antecedents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0381,
+      "confidence": 0.6061,
+      "lift": 4.5411,
+      "leverage": 0.0297
+    },
+    {
+      "antecedents": [
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0381,
+      "confidence": 0.2851,
+      "lift": 4.5411,
+      "leverage": 0.0297
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.motherboard",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 2,
+      "support": 0.0212,
+      "confidence": 0.5977,
+      "lift": 4.4785,
+      "leverage": 0.0165
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 1,
+      "support": 0.026,
+      "confidence": 0.5457,
+      "lift": 4.3645,
+      "leverage": 0.02
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.motherboard",
+        "computers.components.power_supply"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.videocards"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.7989,
+      "lift": 4.2445,
+      "leverage": 0.0157
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.power_supply",
+        "computers.components.videocards"
+      ],
+      "consequents": [
+        "computers.components.cpu",
+        "computers.components.motherboard"
+      ],
+      "antecedent_len": 3,
+      "consequent_len": 2,
+      "support": 0.0205,
+      "confidence": 0.7906,
+      "lift": 4.2214,
+      "leverage": 0.0157
+    },
+    {
+      "antecedents": [
+        "computers.components.cooler",
+        "computers.components.motherboard"
+      ],
+      "consequents": [
+        "computers.components.power_supply"
+      ],
+      "antecedent_len": 2,
+      "consequent_len": 1,
+      "support": 0.0257,
+      "confidence": 0.5192,
+      "lift": 4.1527,
+      "leverage": 0.0195
+    }
+  ]
+}

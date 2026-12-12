@@ -1,0 +1,68 @@
+{
+  "kpis": {
+    "total_customers": 140743,
+    "total_events": 617818,
+    "total_purchases": 36983,
+    "total_revenue": 5076658.5,
+    "buyer_conversion_rate_pct": 14.88,
+    "high_intent_retargeting_count": 7424
+  },
+  "model_highlights": {
+    "n_clusters": 4,
+    "kmeans_silhouette": 0.217,
+    "agglomerative_silhouette": 0.1683,
+    "association_rules_count": 154,
+    "rf_roc_auc": 0.7494,
+    "rf_f1_score": 0.4979
+  },
+  "top_categories": [
+    {
+      "category": "computers.components.videocards",
+      "label": "Videocards",
+      "customer_count": 16261,
+      "share_pct": 11.55
+    },
+    {
+      "category": "electronics.telephone",
+      "label": "Telephone",
+      "customer_count": 14162,
+      "share_pct": 10.06
+    },
+    {
+      "category": "computers.peripherals.printer",
+      "label": "Printer",
+      "customer_count": 7406,
+      "share_pct": 5.26
+    },
+    {
+      "category": "stationery.cartrige",
+      "label": "Cartrige",
+      "customer_count": 6227,
+      "share_pct": 4.42
+    },
+    {
+      "category": "computers.notebook",
+      "label": "Notebook",
+      "customer_count": 4482,
+      "share_pct": 3.18
+    },
+    {
+      "category": "electronics.audio.acoustic",
+      "label": "Acoustic",
+      "customer_count": 4390,
+      "share_pct": 3.12
+    },
+    {
+      "category": "electronics.video.tv",
+      "label": "Tv",
+      "customer_count": 3814,
+      "share_pct": 2.71
+    },
+    {
+      "category": "computers.components.motherboard",
+      "label": "Motherboard",
+      "customer_count": 3729,
+      "share_pct": 2.65
+    }
+  ]
+}

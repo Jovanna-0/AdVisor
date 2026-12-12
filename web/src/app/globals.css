@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #1e40af;
+  --color-on-primary: #ffffff;
+  --color-secondary: #3b82f6;
+  --color-accent: #d97706;
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-heading: #1e3a8a;
+  --color-card: #ffffff;
+  --color-muted: #e9eef6;
+  --color-muted-foreground: #475569;
+  --color-border: #dbeafe;
+  --color-success: #059669;
+  --color-destructive: #dc2626;
+}
+
+@theme inline {
+  --font-sans: var(--font-fira-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular numbers keep KPI strips and numeric table columns aligned */
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible focus rings for keyboard navigation across buttons, links, and regions */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.advisor-combo-input:focus,
+.advisor-combo-input:focus-visible {
+  outline: none;
+}
+
+/* Keyboard-scrollable table regions with sticky headers */
+.table-scroll-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+}
+
+.table-scroll-region table {
+  border-collapse: separate;
+  border-spacing: 0;
+  inline-size: 100%;
+}
+
+.table-scroll-region thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background-color: #f1f5f9;
+  border-block-end: 1px solid var(--color-border);
+}
+
+/* Visually hidden live region for screen reader sort announcements */
+.sr-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Native modal dialog scroll containment and backdrop styling */
+dialog.advisor-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-card);
+  color: var(--color-foreground);
+  box-shadow: 0 20px 50px rgb(15 23 42 / 0.22);
+  inline-size: min(92dvw, 34rem);
+  max-block-size: 90dvh;
+}
+
+dialog.advisor-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.advisor-dialog::backdrop {
+  background: rgb(15 23 42 / 0.45);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Custom cross-browser native <progress> bar */
+progress.advisor-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  display: block;
+  inline-size: 100%;
+  block-size: 0.625rem;
+  border-radius: 9999px;
+  background: #e2e8f0;
+}
+
+progress.advisor-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.advisor-progress::-webkit-progress-value {
+  background: var(--color-primary);
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease-out;
+}
+
+progress.advisor-progress::-moz-progress-bar {
+  background: var(--color-primary);
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease-out;
+}
+
+/* Hover & focus toggletips (popover="hint" + interestfor + anchor positioning) */
+@supports not selector(:popover-open) {
+  [popover].advisor-toggletip:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.advisor-toggletip-trigger[interestfor] {
+  --interest-delay-start: 0.15s;
+  interest-delay-start: var(--interest-delay-start);
+  --interest-delay-end: 0.15s;
+  interest-delay-end: var(--interest-delay-end);
+}
+
+.segment-cards-grid:has(
+    .advisor-toggletip-trigger:is(:interest-source, .interest-source)
+  )
+  .advisor-toggletip-trigger[interestfor] {
+  --interest-delay-start: 0s;
+}
+
+.advisor-toggletip-trigger:is(:interest-source, .interest-source) {
+  color: var(--color-primary);
+}
+
+[popover].advisor-toggletip {
+  max-inline-size: min(17rem, calc(100vw - 2rem));
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+  background: var(--color-card);
+  color: var(--color-foreground);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  box-shadow: 0 10px 25px rgb(15 23 42 / 0.14);
+}
+
+[popover].advisor-toggletip:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+@supports (position-area: block-start) {
+  [popover].advisor-toggletip {
+    inset: auto;
+    margin: 0;
+    margin-block-end: 0.5rem;
+    position-area: block-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

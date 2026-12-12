@@ -43,7 +43,7 @@ RF_MIN_SAMPLES_LEAF = 20           # Require at least 20 customers per leaf to r
 
 # Row caps for static JSON files committed to the Next.js app
 EXPORT_PCA_SAMPLE_SIZE = 2000      # Total scatter plot points split evenly across clusters
-EXPORT_AUDIENCE_LIMIT = 100        # Max sample customers stored per campaign audience
+EXPORT_AUDIENCE_LIMIT = 200        # Max sample customers stored per campaign audience
 
 # Stage 2 outputs: model-ready matrices built during transformation
 CLUSTERING_DATA_FILE = PROCESSED_DATA_DIR / "clustering_features.parquet"
