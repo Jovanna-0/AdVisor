@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     "Clear vision for precise advertising: customer personas, product association graphs, and propensity-scored campaign audiences.",
   icons: {
     icon: [
-      { url: "/favicon-advisor.png", type: "image/png", sizes: "64x64" },
       { url: "/favicon-advisor.svg", type: "image/svg+xml" },
+      { url: "/favicon-advisor.png", type: "image/png", sizes: "64x64" },
     ],
     shortcut: "/favicon-advisor.png",
     apple: "/apple-icon.png",
